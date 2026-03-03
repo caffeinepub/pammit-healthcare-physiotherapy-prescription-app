@@ -1,0 +1,54 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-28T16:40:37.305Z",
+  "summary": "The diff implements the three core requirements (REQ-7, REQ-8, REQ-9) with good coverage. REQ-7 (simplified intake form) is fully implemented. REQ-8 (backend prescription engine) is partially visible but truncated; the visible portion shows the structured types, condition mapping, and multiple protocols. REQ-9 (updated prescription card display) is implemented. However, there are notable gaps: the hooks directory was modified (useQueries.ts) despite the constraint forbidding it, and the backend coverage of all 10+ required condition mappings cannot be fully verified due to truncation. The frontend condition-derivation logic has some questionable mappings (e.g., sciatica mapped to low back pain instead of a dedicated sciatica protocol, plantar fasciitis/post-fracture/post-surgical/sports injuries not mapped to dedicated conditions).",
+  "missing_requirements": [
+    {
+      "id": "REQ-8",
+      "requirement": "At least 10 distinct symptom/condition patterns are mapped to unique protocol outputs",
+      "reason": "The frontend deriveCondition() collapses sciatica, hip, muscle strain, headache, ankle/foot, elbow/wrist, and back ache all into only 'low back pain' or 'neck pain', so they do not route to distinct backend protocols. Plantar fasciitis, post-fracture rehabilitation, post-surgical rehabilitation, and sports injuries are not mapped in deriveCondition() at all.",
+      "evidence": [
+        "frontend/src/components/PatientIntakeForm.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Sciatica must map to its own distinct protocol with unique output",
+      "reason": "The frontend deriveCondition() explicitly maps 'sciatica' and 'radiating leg' to 'low back pain' rather than a dedicated sciatica protocol, violating the requirement for at least 10 distinct patterns with unique outputs.",
+      "evidence": [
+        "frontend/src/components/PatientIntakeForm.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "frontend/src/hooks/useQueries.ts was modified to use DetailedPrescription and updated the generatePrescription mutation signature",
+      "reason": "The build constraint explicitly states 'Do not modify any file under frontend/src/hooks/'. The diff shows useQueries.ts was modified.",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "description": "A backend/migration.mo file was added as a separate module with a migration function",
+      "reason": "The build request only requires backend logic to remain in backend/main.mo as a single Motoko actor. Adding a separate migration.mo module was not requested.",
+      "evidence": [
+        "backend/migration.mo"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/components/PatientIntakeForm.tsx",
+    "frontend/src/components/PrescriptionCard.tsx",
+    "frontend/src/components/PrescriptionHistory.tsx",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/pages/PrescriptionView.tsx",
+    "project_state.json"
+  ]
+}

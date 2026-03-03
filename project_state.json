@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Web app for AI-generated automatic physiotherapy prescriptions for Pammit Healthcare Physiotherapy Clinic, Paprola. The app generates prescriptions based on minimal patient input (name, age, symptoms) and provides full AI recommendations including specific exercises, modalities, session count, and treatment duration.",
+  "architectural_notes": [
+    "Web app focused on physiotherapy prescription generation using AI",
+    "Clinic: Pammit Healthcare Physiotherapy Clinic, Paprola",
+    "Prescription generation requires only name, age, and symptoms as input; AI fills in full recommendations automatically"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-patient-intake-form-that-collects-patient-name-age-gender-contact-number-chief-complaint-symptom-description-symptom-duration-affected-body-area-pain-scale-1-10-and-any-previous-treatments",
+      "title": "Create a patient intake form that collects: patient name, age, gender, contact number, chief complaint, symptom description, symptom duration, affected body area, pain scale (1–10), and any previous treatments.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-the-generated-prescription-on-a-printable-prescription-card-page-that-includes-pammit-healthcare-physiotherapy-clinic-branding-clinic-name-location-paprola-patient-details-date-of-prescription-diagnosis-impression-treatment-plan-details-modalities-list-session-schedule-total-treatment-duration-and-a-footer-with-the-clinic-name-and-location",
+      "title": "Display the generated prescription on a printable prescription card/page that includes: Pammit Healthcare Physiotherapy Clinic branding (clinic name, location: Paprola), patient details, date of prescription, diagnosis impression, treatment plan details, modalities list, session schedule, total treatment duration, and a footer with the clinic name and location.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-prescription-history-store-in-the-backend-that-saves-all-generated-prescriptions-associated-with-a-patient-name-and-date-and-provide-a-list-view-on-the-frontend-where-clinic-staff-can-browse-and-retrieve-past-prescriptions",
+      "title": "Implement a prescription history store in the backend that saves all generated prescriptions associated with a patient name and date, and provide a list view on the frontend where clinic staff can browse and retrieve past prescriptions.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-clean-professional-medical-healthcare-visual-theme-throughout-the-app-use-a-white-and-teal-green-color-palette-with-clear-typography-appropriate-for-a-clinical-setting-include-the-clinic-name-pammit-healthcare-physiotherapy-clinic-in-the-app-header-on-all-pages-layout-should-be-clean-structured-and-easy-to-navigate-for-clinic-staff",
+      "title": "Apply a clean, professional medical/healthcare visual theme throughout the app. Use a white and teal/green color palette with clear typography appropriate for a clinical setting. Include the clinic name 'Pammit Healthcare Physiotherapy Clinic' in the app header on all pages. Layout should be clean, structured, and easy to navigate for clinic staff.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-a-clinic-logo-image-featuring-a-physiotherapy-healthcare-symbol-with-the-text-pammit-healthcare-in-a-professional-teal-and-white-style-and-a-background-hero-banner-for-the-app-homepage",
+      "title": "Generate a clinic logo image featuring a physiotherapy/healthcare symbol with the text 'Pammit Healthcare' in a professional teal and white style, and a background hero banner for the app homepage.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-simplify-the-patient-intake-form-to-require-only-three-inputs-patient-name-age-and-a-free-text-symptoms-field-all-other-fields-gender-contact-number-chief-complaint-symptom-duration-affected-body-area-pain-scale-previous-treatments-should-be-optional-or-removed-from-the-required-flow-so-a-prescription-can-be-generated-with-just-name-age-and-symptoms",
+      "title": "Simplify the patient intake form to require only three inputs: patient name, age, and a free-text symptoms field. All other fields (gender, contact number, chief complaint, symptom duration, affected body area, pain scale, previous treatments) should be optional or removed from the required flow so a prescription can be generated with just name, age, and symptoms.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-prescription-card-display-to-render-the-new-detailed-output-fields-specific-exercises-list-with-sets-reps-duration-modalities-list-with-parameters-session-count-session-frequency-and-total-treatment-duration-each-section-should-be-clearly-labeled-with-headings-and-formatted-for-readability-on-screen-and-in-print",
+      "title": "Update the prescription card display to render the new detailed output fields: specific exercises list with sets/reps/duration, modalities list with parameters, session count, session frequency, and total treatment duration. Each section should be clearly labeled with headings and formatted for readability on screen and in print.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "AI-generated prescription based on patient symptoms",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Treatment plan generation including modalities recommendations",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Time period and number of sessions recommendation in prescription",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Clinic branding for Pammit Healthcare Physiotherapy Clinic, Paprola",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Implement a backend rule-based prescription engine in Motoko that maps input symptoms and conditions to a structured prescription output. The output must include: diagnosis impression, treatment plan, recommended physiotherapy modalities (e.g., TENS, ultrasound therapy, hot/cold packs, manual therapy, exercise therapy), number of sessions recommended, session frequency, and total treatment duration in weeks.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Simplified intake form with only name, age, and symptoms as required inputs for prescription generation",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "AI prescription output must include specific exercises (not just categories), recommended physiotherapy modalities, number of sessions, and total treatment duration",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Upgrade the backend Motoko prescription engine to produce fully detailed AI-style prescription output from just name, age, and symptoms. The output must include: (1) diagnosis impression derived from symptoms, (2) a list of specific named physiotherapy exercises (e.g., 'Knee extension strengthening – 3 sets × 15 reps', 'Prone press-up for lumbar extension', 'Cervical retraction exercise'), not just exercise categories, (3) recommended physiotherapy modalities with usage details (e.g., 'TENS – 20 min/session at 80 Hz', 'Ultrasound Therapy – 1 MHz, 1.5 W/cm², 5 min'), (4) total number of sessions recommended, (5) session frequency per week, and (6) total treatment duration in weeks. Expand the condition-to-protocol mapping to cover a broad range of common physiotherapy presentations including but not limited to: low back pain, neck pain, knee osteoarthritis, shoulder impingement, frozen shoulder, sciatica, plantar fasciitis, post-fracture rehabilitation, post-surgical rehabilitation, and sports injuries.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Pammit Healthcare Physiotherapy Prescription App",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

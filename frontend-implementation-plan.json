@@ -1,0 +1,50 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Simplified AI Prescription Generator with Full Exercise & Modality Recommendations - Frontend",
+  "requirements": [
+    {
+      "id": "REQ-7",
+      "summary": "Simplify patient intake form to require only name, age, and symptoms as mandatory fields",
+      "acceptanceCriteria": [
+        "The form renders with name, age, and symptoms as the only mandatory fields",
+        "Submitting the form with only name, age, and symptoms successfully triggers prescription generation",
+        "No validation errors are thrown when optional fields are left blank"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/PatientIntakeForm.tsx",
+          "operation": "modify",
+          "description": "Restructure the form to keep only patientName, age, and symptoms as required fields. Remove or make optional all other fields (gender, contactNumber, chiefComplaint, symptomDuration, affectedBodyArea, painScale, previousTreatments). Update the validation schema to require only these three fields. Simplify the form layout to prominently display these three inputs. Update the handleSubmit logic to call generateDetailedPrescription with the simplified data (patientName, age, symptoms array). Remove the condition field from user input and derive it programmatically from symptoms or pass a default value to the backend."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Update the useGeneratePrescription mutation to accept the simplified parameters (patientName: string, age: number, symptoms: string[]) and call actor.generateDetailedPrescription with these parameters plus a derived or default condition string. Ensure the mutation properly handles the backend response containing the new DetailedPrescription structure with exercises, modalities, numberOfSessions, sessionFrequency, and durationWeeks fields."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Update prescription card to display detailed exercises, modalities, session count, frequency, and treatment duration",
+      "acceptanceCriteria": [
+        "The prescription card shows a dedicated 'Recommended Exercises' section listing each exercise with its specific parameters",
+        "The prescription card shows a 'Physiotherapy Modalities' section with each modality and its usage details",
+        "Session count, frequency per week, and total treatment duration are prominently displayed",
+        "The layout remains print-friendly and preserves clinic branding"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/PrescriptionCard.tsx",
+          "operation": "modify",
+          "description": "Expand the prescription card layout to render the new DetailedPrescription fields. Add a 'Recommended Exercises' section that maps over prescription.exercises and displays each Exercise with name, sets, reps, and instructions in a structured list. Add a 'Physiotherapy Modalities' section that maps over prescription.modalities and displays each Modality with name, sessionDuration, frequencyHz (if present), intensity (if present), and instructions. Add prominent display fields for prescription.numberOfSessions, prescription.sessionFrequency, and prescription.durationWeeks with clear labels (e.g., 'Total Sessions:', 'Frequency:', 'Duration:'). Ensure all sections use clear headings and maintain print-friendly styling. Preserve the existing clinic branding (Pammit Healthcare Physiotherapy Clinic, Paprola) in the header."
+        },
+        {
+          "path": "frontend/src/pages/PrescriptionView.tsx",
+          "operation": "modify",
+          "description": "Verify that the page correctly passes the updated DetailedPrescription structure from router location state to PrescriptionCard. Ensure the fallback UI handles cases where the new fields (exercises, modalities, numberOfSessions, sessionFrequency, durationWeeks) might be missing or empty. Update TypeScript types if needed to match the backend interface DetailedPrescription structure."
+        }
+      ]
+    }
+  ]
+}

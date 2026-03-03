@@ -1,0 +1,43 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-simplify-the-patient-intake-form-to-require-only-three-inputs-patient-name-age-and-a-free-text-symptoms-field-all-other-fields-gender-contact-number-chief-complaint-symptom-duration-affected-body-area-pain-scale-previous-treatments-should-be-optional-or-removed-from-the-required-flow-so-a-prescription-can-be-generated-with-just-name-age-and-symptoms",
+      "featureTitle": "Simplify the patient intake form to require only three inputs: patient name, age, and a free-text symptoms field. All other fields (gender, contact number, chief complaint, symptom duration, affected body area, pain scale, previous treatments) should be optional or removed from the required flow so a prescription can be generated with just name, age, and symptoms.",
+      "files": [
+        "frontend/src/components/PatientIntakeForm.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-prescription-card-display-to-render-the-new-detailed-output-fields-specific-exercises-list-with-sets-reps-duration-modalities-list-with-parameters-session-count-session-frequency-and-total-treatment-duration-each-section-should-be-clearly-labeled-with-headings-and-formatted-for-readability-on-screen-and-in-print",
+      "featureTitle": "Update the prescription card display to render the new detailed output fields: specific exercises list with sets/reps/duration, modalities list with parameters, session count, session frequency, and total treatment duration. Each section should be clearly labeled with headings and formatted for readability on screen and in print.",
+      "files": [
+        "frontend/src/components/PrescriptionCard.tsx",
+        "frontend/src/pages/PrescriptionView.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

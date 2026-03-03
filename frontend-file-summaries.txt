@@ -1,0 +1,14 @@
+{
+  "frontend/src/App.tsx": "Main app component with TanStack Router setup; updated `HistoryState` module augmentation to use `DetailedPrescription` type and simplified `patientDetails` to only carry `symptoms` string.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations; updated to use `DetailedPrescription` type throughout and `useGeneratePrescription` now calls `generateDetailedPrescription` with `(patientName, BigInt(age), symptoms[], condition)`.",
+  "frontend/src/components/Layout.tsx": "App shell with a teal-themed header showing clinic branding and navigation links (Home, New Prescription, History), plus a footer with attribution and caffeine.ai link.",
+  "frontend/src/pages/Home.tsx": "Landing page with a hero section featuring clinic branding, feature highlights grid, and quick-action CTA buttons linking to new prescription and history pages.",
+  "frontend/src/pages/NewPrescription.tsx": "Page wrapper for the patient intake form with a header section showing the page title and clinic name.",
+  "frontend/src/pages/PrescriptionView.tsx": "Page that reads `DetailedPrescription` from typed router state and renders `PrescriptionCard`; updated type cast and `patientDetails` shape to match simplified form output.",
+  "frontend/src/pages/HistoryPage.tsx": "Page wrapper for the prescription history component with a header section showing the page title and clinic name.",
+  "frontend/src/components/PatientIntakeForm.tsx": "Simplified patient intake form with only three required fields (name, age, symptoms textarea); includes keyword-based condition derivation and symptom parsing logic to map free-text input to backend protocol strings.",
+  "frontend/src/components/PrescriptionCard.tsx": "Fully updated printable prescription card using `DetailedPrescription` type; displays dedicated sections for Recommended Exercises (with sets/reps/instructions), Physiotherapy Modalities (with duration/Hz/intensity/instructions), Treatment Schedule stats, and Clinical Notes.",
+  "frontend/src/components/PrescriptionHistory.tsx": "Searchable prescription history table updated to use `DetailedPrescription` type; added Age column and updated `colSpan` to 7 to match new column count.",
+  "frontend/src/index.css": "Global styles with OKLCH teal/green medical color system, Inter + Poppins font imports, and print-specific media query rules.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with Inter/Poppins font families, clinic-specific semantic color tokens (clinic.primary, clinic.secondary, etc.), and custom border radius/shadow scales."
+}

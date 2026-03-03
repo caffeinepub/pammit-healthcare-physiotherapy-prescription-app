@@ -1,0 +1,82 @@
+{
+  "kind": "build_request",
+  "title": "Simplified AI Prescription Generator with Full Exercise & Modality Recommendations",
+  "projectName": "Pammit Healthcare",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-7",
+      "text": "Simplify the patient intake form to require only three inputs: patient name, age, and a free-text symptoms field. All other fields (gender, contact number, chief complaint, symptom duration, affected body area, pain scale, previous treatments) should be optional or removed from the required flow so a prescription can be generated with just name, age, and symptoms.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "just add name age of patient and symptoms"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The form renders with name, age, and symptoms as the only mandatory fields",
+        "Submitting the form with only name, age, and symptoms successfully triggers prescription generation",
+        "No validation errors are thrown when optional fields are left blank"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Upgrade the backend Motoko prescription engine to produce fully detailed AI-style prescription output from just name, age, and symptoms. The output must include: (1) diagnosis impression derived from symptoms, (2) a list of specific named physiotherapy exercises (e.g., 'Knee extension strengthening – 3 sets × 15 reps', 'Prone press-up for lumbar extension', 'Cervical retraction exercise'), not just exercise categories, (3) recommended physiotherapy modalities with usage details (e.g., 'TENS – 20 min/session at 80 Hz', 'Ultrasound Therapy – 1 MHz, 1.5 W/cm², 5 min'), (4) total number of sessions recommended, (5) session frequency per week, and (6) total treatment duration in weeks. Expand the condition-to-protocol mapping to cover a broad range of common physiotherapy presentations including but not limited to: low back pain, neck pain, knee osteoarthritis, shoulder impingement, frozen shoulder, sciatica, plantar fasciitis, post-fracture rehabilitation, post-surgical rehabilitation, and sports injuries.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "make full recommendations specific exercises and modalities to be used with session and how long needed",
+          "automatic ai prescription generate"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Calling the prescription generation endpoint with only name, age, and a symptom string returns a structured prescription",
+        "The prescription includes at least 3 specific named exercises with sets/reps or duration details",
+        "The prescription lists at least 2 physiotherapy modalities with parameters (frequency, duration, intensity)",
+        "The prescription includes a total session count, sessions-per-week frequency, and total treatment duration in weeks",
+        "At least 10 distinct symptom/condition patterns are mapped to unique protocol outputs",
+        "Unknown or unrecognized symptoms fall back to a general physiotherapy protocol rather than an empty response"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Update the prescription card display to render the new detailed output fields: specific exercises list with sets/reps/duration, modalities list with parameters, session count, session frequency, and total treatment duration. Each section should be clearly labeled with headings and formatted for readability on screen and in print.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "full recommendations specific exercises and modalities to be used with session and how long needed"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The prescription card shows a dedicated 'Recommended Exercises' section listing each exercise with its specific parameters",
+        "The prescription card shows a 'Physiotherapy Modalities' section with each modality and its usage details",
+        "Session count, frequency per week, and total treatment duration are prominently displayed",
+        "The layout remains print-friendly and preserves clinic branding"
+      ]
+    }
+  ],
+  "constraints": [
+    "All backend logic must remain in backend/main.mo as a single Motoko actor",
+    "Do not modify any file under frontend/src/hooks/ or frontend/src/components/ui",
+    "Clinic branding (Pammit Healthcare Physiotherapy Clinic, Paprola) must be preserved on all pages"
+  ],
+  "nonGoals": [
+    "Integration with any external AI or LLM API — all prescription logic must be rule-based in Motoko",
+    "Adding new authentication or login flows",
+    "Changing the prescription history or history page functionality",
+    "Collecting or storing optional demographic fields beyond name, age, and symptoms"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}
